@@ -24,17 +24,13 @@ a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: .3em;
 a:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
 a:hover { text-decoration: underline; }
 .inside { width: min(100% - var(--margin) * 2, 1260px); margin-inline: auto; }
-.cover { color: white; background: #420d20; }
-.cover-inner {
-  display: flex;
-  flex-direction: column;
-  gap: clamp(32px, 6vw, 88px);
-  padding-inline: var(--margin);
-}
+.cover { isolation: isolate; position: relative; color: white; background: #420d20; }
+.cover-photo { position: absolute; z-index: -2; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 49%; }
+.cover::after { content: ""; position: absolute; z-index: -1; inset: 0; background: linear-gradient(180deg,rgba(18,3,9,.48),transparent 16%,transparent 49%,rgba(17,2,8,.35) 71%,rgba(17,2,8,.83)); }
+.cover-inner { min-height: 570px; height: 100vh; height: 100svh; max-height: 1080px; display: flex; flex-direction: column; justify-content: space-between; padding-inline: var(--margin); }
 .masthead { display: flex; justify-content: space-between; align-items: center; padding: 18px 0; }
 .monogram { letter-spacing: -.17em; font: bold 38px/.95 var(--serif); letter-spacing: -.17em; text-decoration: none; }
 .monogram:hover { text-decoration: none; }
-.monogram span { margin-left: .07em; }
 .top-link { min-height: 44px; display: inline-flex; align-items: center; font-size: 15px; font-weight: 600; }
 .cover-title { container-type: inline-size; }
 .roles,.caption { font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
@@ -83,6 +79,8 @@ footer h2 { font: 400 clamp(66px,8.5vw,132px)/.96 var(--serif); letter-spacing: 
 .contact-button:hover { background: #f3cccd; }
 @media (max-width: 700px) {
   .masthead { padding-block: 10px; }
+  .cover-inner { min-height: 480px; max-height: 940px; }
+  .cover-photo { object-position: center 47%; }
   .cover-nav { justify-content: space-between; gap: 8px; margin-top: 17px; }
   .cover-nav a { font-size: 14px; min-height: 54px; }
   .roles { font-size: 12px; letter-spacing: .09em; }
@@ -101,6 +99,7 @@ footer h2 { font: 400 clamp(66px,8.5vw,132px)/.96 var(--serif); letter-spacing: 
   .feature h2 { font-size: clamp(38px,9vw,52px); }
 }
 @media (max-height: 520px) and (min-aspect-ratio: 3/2) {
+  .cover-inner { min-height: 390px; }
   h1 strong { font-size: min(12cqw,20vh); }
   h1 i { font-size: 9vh; }
 }
@@ -110,9 +109,10 @@ footer h2 { font: 400 clamp(66px,8.5vw,132px)/.96 var(--serif); letter-spacing: 
 <body>
   <main>
     <section class="cover" aria-labelledby="name">
+      <img class="cover-photo" src="portrait.jpg" width="2008" height="3569" alt="Кристина Горбунова в бордовом интерьере" fetchpriority="high">
       <div class="cover-inner">
         <header class="masthead">
-          <a class="monogram" href="#name" aria-label="Кристина Горбунова, начало страницы"><i>К</i>Г<span aria-hidden="true">.</span></a>
+          <a class="monogram" href="#name" aria-label="Кристина Горбунова, начало страницы"><i>К</i>Г</a>
           <a class="top-link" href="#contact">Сотрудничество</a>
         </header>
         <div class="cover-title">
