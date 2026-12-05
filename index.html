@@ -6,12 +6,111 @@
   <meta name="theme-color" content="#2c0916">
   <meta name="description" content="Кристина Горбунова — певица, блогер и UGC-креатор. Музыка, личный блог и сотрудничество.">
   <title>Кристина Горбунова — музыка, блог и UGC</title>
-  <link rel="stylesheet" href="style.css">
+  <style>
+:root {
+  --burgundy: #530d29;
+  --cherry: #8c1943;
+  --cream: #faf4e9;
+  --ink: #211b1d;
+  --margin: clamp(20px, 5vw, 88px);
+  --sans: "Inter", "Helvetica Neue", Arial, sans-serif;
+  --serif: "Playfair Display", Georgia, "Times New Roman", serif;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--cream); color: var(--ink); font: 17px/1.55 var(--sans); }
+h1,h2,p { margin: 0; }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: .3em; }
+a:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+a:hover { text-decoration: underline; }
+.inside { width: min(100% - var(--margin) * 2, 1260px); margin-inline: auto; }
+.cover { isolation: isolate; position: relative; color: white; background: #420d20; }
+.cover-photo { position: absolute; z-index: -2; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 49%; }
+.cover::after { content: ""; position: absolute; z-index: -1; inset: 0; background: linear-gradient(180deg,rgba(18,3,9,.48),transparent 16%,transparent 49%,rgba(17,2,8,.35) 71%,rgba(17,2,8,.83)); }
+.cover-inner { min-height: 570px; height: 100vh; height: 100svh; max-height: 1080px; display: flex; flex-direction: column; justify-content: space-between; padding-inline: var(--margin); }
+.masthead { display: flex; justify-content: space-between; align-items: center; padding: 18px 0; }
+.monogram { letter-spacing: -.17em; font: bold 38px/.95 var(--serif); letter-spacing: -.17em; text-decoration: none; }
+.monogram:hover { text-decoration: none; }
+.monogram span { margin-left: .07em; }
+.top-link { min-height: 44px; display: inline-flex; align-items: center; font-size: 15px; font-weight: 600; }
+.cover-title { container-type: inline-size; }
+.roles,.caption { font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+.roles { margin-bottom: clamp(5px,1vw,12px); }
+.roles b { padding: 0 .4em; }
+h1 { font-weight: 400; }
+h1 i { display: block; font: italic 400 clamp(44px,6.4vw,108px)/.93 var(--serif); letter-spacing: -.06em; }
+h1 strong { display: block; text-transform: uppercase; font: 900 14.7cqw/.92 var(--sans); letter-spacing: -.064em; margin-left: -.048em; }
+.cover-nav { border-top: 1px solid #ffffff85; display: flex; gap: clamp(17px,3vw,54px); margin-top: 16px; }
+.cover-nav a { display: inline-flex; align-items: center; min-height: 58px; font-size: 15px; text-decoration: none; font-weight: 600; }
+.cover-nav a:hover,.text-link:hover { text-decoration: underline; }
+.about { padding-block: clamp(52px,8vw,130px); }
+.caption { color: var(--cherry); margin-bottom: 25px; }
+.about-spread,.contact-inner { display: grid; grid-template-columns: 1.15fr 1fr; gap: clamp(25px,6vw,90px); align-items: end; }
+.statement { font: 400 clamp(50px,7vw,105px)/.94 var(--serif); letter-spacing: -.06em; }
+.statement i,.feature h2 i { color: var(--cherry); }
+.bio { max-width: 39ch; }
+.bio-lead { font: italic 400 clamp(25px,2.4vw,39px)/1.2 var(--serif); margin-bottom: 12px; }
+.music { background: #020202; color: var(--cream); overflow: hidden; }
+.music-inner { display: grid; grid-template-columns: 1fr 1fr; max-width: 1200px; margin: auto; align-items: center; }
+.stage { display: block; width: 100%; height: clamp(470px,57vw,700px); object-fit: contain; }
+.music-copy { position: relative; padding: 40px clamp(22px,5vw,80px) 40px 0; }
+.display { font: italic 400 clamp(72px,10vw,148px)/1 var(--serif); letter-spacing: -.075em; }
+.music-copy p { margin: 19px 0; max-width: 30ch; }
+.platforms { display: flex; flex-wrap: wrap; gap: 12px; }
+.platforms a,.contact-button { display: inline-flex; align-items: center; justify-content: center; padding: 9px 16px; min-height: 44px; font-size: 15px; font-weight: 650; text-decoration: none; }
+.platforms a { border: 1px solid #b2a49e; }
+.platforms a:hover { background: var(--cream); color: var(--ink); }
+.duet { display: grid; grid-template-columns: 1.12fr .88fr; gap: clamp(28px,6.8vw,110px); padding-block: clamp(50px,8vw,120px); }
+.feature { min-width: 0; }
+.feature img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.photo-frame { aspect-ratio: 4/4.7; overflow: hidden; }
+.blog img { object-position: center 14%; }
+.ugc { margin-top: clamp(60px,10vw,150px); }
+.ugc .photo-frame { aspect-ratio: 4/4.4; }
+.ugc img { object-position: center 34%; }
+.feature-copy { padding-top: 19px; }
+.feature h2 { font: 400 clamp(34px,4.4vw,66px)/1.03 var(--serif); letter-spacing: -.055em; }
+.feature p { margin: 12px 0 4px; max-width: 34ch; }
+.text-link { display: inline-flex; align-items: center; min-height: 44px; font-weight: 650; font-size: 15px; }
+footer { background: var(--burgundy); color: var(--cream); padding-block: clamp(50px,8vw,120px); }
+footer .caption { color: #f3bbca; }
+footer h2 { font: 400 clamp(66px,8.5vw,132px)/.96 var(--serif); letter-spacing: -.06em; }
+.contact-copy { max-width: 38ch; }
+.contact-button { margin-top: 22px; background: var(--cream); color: var(--burgundy); }
+.contact-button:hover { background: #f3cccd; }
+@media (max-width: 700px) {
+  .masthead { padding-block: 10px; }
+  .cover-inner { min-height: 480px; max-height: 940px; }
+  .cover-photo { object-position: center 47%; }
+  .cover-nav { justify-content: space-between; gap: 8px; margin-top: 17px; }
+  .cover-nav a { font-size: 14px; min-height: 54px; }
+  .roles { font-size: 12px; letter-spacing: .09em; }
+  h1 i { font-size: clamp(49px,13vw,78px); }
+  .about-spread,.contact-inner { grid-template-columns: 1fr; align-items: start; gap: 25px; }
+  .caption { margin-bottom: 17px; }
+  .music-inner { display: flex; flex-direction: column; gap: 0; }
+  .stage { height: min(105vw,480px); }
+  .music-copy { width: 100%; padding: 0 var(--margin) 47px; }
+  .music-copy p { margin: 10px 0 17px; }
+  .duet { grid-template-columns: 1fr; gap: 42px; }
+  .blog .photo-frame { width: 94%; aspect-ratio: 1.07; }
+  .ugc { margin: 0 0 0 8%; }
+  .ugc .photo-frame { aspect-ratio: 1; }
+  .feature-copy { padding-top: 14px; }
+  .feature h2 { font-size: clamp(38px,9vw,52px); }
+}
+@media (max-height: 520px) and (min-aspect-ratio: 3/2) {
+  .cover-inner { min-height: 390px; }
+  h1 strong { font-size: min(12cqw,20vh); }
+  h1 i { font-size: 9vh; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  </style>
 </head>
 <body>
   <main>
     <section class="cover" aria-labelledby="name">
-      <img class="cover-photo" src="assets/portrait.jpg" width="2008" height="3569" alt="Кристина Горбунова в бордовом интерьере" fetchpriority="high">
+      <img class="cover-photo" src="portrait.jpg" width="2008" height="3569" alt="Кристина Горбунова в бордовом интерьере" fetchpriority="high">
       <div class="cover-inner">
         <header class="masthead">
           <a class="monogram" href="#name" aria-label="Кристина Горбунова, начало страницы"><i>К</i>Г<span aria-hidden="true">.</span></a>
@@ -42,7 +141,7 @@
 
     <section class="music" id="music" aria-labelledby="music-heading">
       <div class="music-inner">
-        <img class="stage" src="assets/stage.png" width="1242" height="2208" alt="Кристина поднимает барабанные палочки на сцене" loading="lazy">
+        <img class="stage" src="stage.png" width="1242" height="2208" alt="Кристина поднимает барабанные палочки на сцене" loading="lazy">
         <div class="music-copy">
           <h2 class="display" id="music-heading">Музыка</h2>
           <p>Музыка — моя любовь и способ передавать эмоции.</p>
@@ -53,7 +152,7 @@
 
     <div class="duet inside">
       <article id="blog" class="feature blog">
-        <div class="photo-frame"><img src="assets/blog.jpg" width="1931" height="3433" alt="Студийный портрет Кристины в коричневом платье" loading="lazy"></div>
+        <div class="photo-frame"><img src="blog.jpg" width="1931" height="3433" alt="Студийный портрет Кристины в коричневом платье" loading="lazy"></div>
         <div class="feature-copy">
           <h2>Личный <i>блог</i></h2>
           <p>Делюсь своим миром, вдохновением и моментами жизни.</p>
@@ -61,7 +160,7 @@
         </div>
       </article>
       <article id="ugc" class="feature ugc">
-        <div class="photo-frame"><img src="assets/beauty.jpg" width="2268" height="4032" alt="Кристина у зеркала во время бьюти-съёмки" loading="lazy"></div>
+        <div class="photo-frame"><img src="beauty.jpg" width="2268" height="4032" alt="Кристина у зеркала во время бьюти-съёмки" loading="lazy"></div>
         <div class="feature-copy">
           <h2>UGC<i>-портфолио</i></h2>
           <p>Соединяю креатив и визуальную эстетику в историях для брендов.</p>
