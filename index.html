@@ -75,7 +75,8 @@ footer { background: var(--burgundy); color: var(--cream); padding-block: clamp(
 footer .caption { color: #f3bbca; }
 footer h2 { font: 400 clamp(66px,8.5vw,132px)/.96 var(--serif); letter-spacing: -.06em; }
 .contact-copy { max-width: 38ch; }
-.contact-button { margin-top: 22px; background: var(--cream); color: var(--burgundy); }
+.contact-button { flex-direction: column; margin-top: 22px; background: var(--cream); color: var(--burgundy); }
+.contact-button span { font-size: 14px; font-weight: 400; white-space: nowrap; }
 .contact-button:hover { background: #f3cccd; }
 @media (max-width: 700px) {
   .masthead { padding-block: 10px; }
@@ -171,7 +172,13 @@ footer h2 { font: 400 clamp(66px,8.5vw,132px)/.96 var(--serif); letter-spacing: 
     <footer id="contact">
       <div class="inside contact-inner">
         <div><p class="caption">Сотрудничество</p><h2>Есть <i>идея?</i></h2></div>
-        <div class="contact-copy"><p>Открыта к сотрудничеству с брендами, творческими командами и интересными проектами.</p><a class="contact-button" href="https://vk.ru/zvezdunova_kristina">Мой профиль ВКонтакте</a></div>
+        <div class="contact-copy">
+          <p>Открыта к сотрудничеству с брендами, творческими командами и интересными проектами.</p>
+          <a class="contact-button" href="https://t.me/+79138648399">
+            Написать в Telegram
+            <span>+7 913 864-83-99</span>
+          </a>
+        </div>
       </div>
     </footer>
   </main>
