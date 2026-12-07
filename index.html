@@ -75,9 +75,15 @@ footer { background: var(--burgundy); color: var(--cream); padding-block: clamp(
 footer .caption { color: #f3bbca; }
 footer h2 { font: 400 clamp(66px,8.5vw,132px)/.96 var(--serif); letter-spacing: -.06em; }
 .contact-copy { max-width: 38ch; }
-.contact-button { flex-direction: column; margin-top: 22px; background: var(--cream); color: var(--burgundy); }
-.contact-button span { font-size: 14px; font-weight: 400; white-space: nowrap; }
+.contact-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+.contact-button { min-height: 48px; border: 1px solid var(--cream); background: var(--cream); color: var(--burgundy); }
 .contact-button:hover { background: #f3cccd; }
+.contact-phone { background: transparent; color: var(--cream); white-space: nowrap; }
+.contact-phone:hover { background: var(--cream); color: var(--burgundy); }
+.contact-button:focus-visible { outline-color: var(--cream); }
+@media (max-width: 480px) {
+  .contact-actions { flex-direction: column; }
+}
 @media (max-width: 700px) {
   .masthead { padding-block: 10px; }
   .cover-inner { min-height: 480px; max-height: 940px; }
@@ -174,10 +180,10 @@ footer h2 { font: 400 clamp(66px,8.5vw,132px)/.96 var(--serif); letter-spacing: 
         <div><p class="caption">Сотрудничество</p><h2>Есть <i>идея?</i></h2></div>
         <div class="contact-copy">
           <p>Открыта к сотрудничеству с брендами, творческими командами и интересными проектами.</p>
-          <a class="contact-button" href="https://t.me/+79138648399">
-            Написать в Telegram
-            <span>+7 913 864-83-99</span>
-          </a>
+          <div class="contact-actions">
+            <a class="contact-button" href="https://t.me/+79138648399">Написать в Telegram</a>
+            <a class="contact-button contact-phone" href="tel:+79138648399" aria-label="Позвонить по номеру +7 913 864-83-99">+7 913 864-83-99</a>
+          </div>
         </div>
       </div>
     </footer>
